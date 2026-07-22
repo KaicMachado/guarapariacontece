@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   DESIGN TOKENS — Guarapari Acontece
+   Paleta extraída da logo oficial: petróleo quase preto, azul royal
+   elétrico e prata metálico.
+   No Tailwind v4 tudo que está em @theme vira utilitário automaticamente
+   (ex.: bg-navy-950, text-brand-500, border-silver-300).
+   ========================================================================= */
+@theme {
+  /* Fundos — preto azulado / petróleo */
+  --color-navy-950: #0a0e1a;
+  --color-navy-900: #0d1220;
+  --color-navy-800: #121a2e;
+  --color-navy-700: #18233d;
+  --color-navy-600: #1f2d4d;
+
+  /* Azul principal — destaque e CTA */
+  --color-brand-700: #14479f;
+  --color-brand-600: #1a5fd6;
+  --color-brand-500: #2a6ff0;
+  --color-brand-400: #4d89ff;
+  --color-brand-300: #7daaff;
+
+  /* Metálico / prata */
+  --color-silver-400: #a7adb8;
+  --color-silver-300: #c8ccd4;
+  --color-silver-200: #dfe2e8;
+  --color-silver-100: #f2f4f7;
+
+  /* WhatsApp */
+  --color-whats-600: #128c7e;
+  --color-whats-500: #25d366;
+
+  /* Tipografia (injetada por next/font em layout.tsx) */
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Glows azuis reutilizáveis */
+  --shadow-glow: 0 0 24px -4px rgb(42 111 240 / 0.55);
+  --shadow-glow-lg: 0 0 48px -8px rgb(42 111 240 / 0.65);
+
+  /* Animações */
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.15);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* compensa o header fixo ao navegar pelas âncoras */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-navy-950);
+    color: var(--color-silver-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* Acessibilidade: foco sempre visível */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-600);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Texto com acabamento metálico da logo */
+  .text-metal {
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      var(--color-silver-200) 45%,
+      var(--color-silver-400) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Borda sutil prata usada em cards */
+  .border-hairline {
+    border: 1px solid rgb(200 204 212 / 0.12);
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

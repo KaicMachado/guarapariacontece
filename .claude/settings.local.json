@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node -v)",
+      "PowerShell(npm -v)",
+      "PowerShell(npm install --no-fund --no-audit)",
+      "Bash(node fix-logo.js)",
+      "Bash(node -e ' *)",
+      "PowerShell(npx next build 2>&1)",
+      "PowerShell(npx next lint 2>&1)"
+    ]
+  }
+}
