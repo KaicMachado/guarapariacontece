@@ -7,7 +7,7 @@
  */
 
 /** 🔴 TROCAR: URL do perfil oficial no Instagram */
-export const INSTAGRAM_URL = "https://instagram.com/SUBSTITUIR_USUARIO";
+export const INSTAGRAM_URL = "https://instagram.com/guarapariacontece";
 
 /** 🔴 TROCAR: link de convite do grupo de WhatsApp (https://chat.whatsapp.com/...) */
 export const WHATSAPP_GRUPO_URL = "https://chat.whatsapp.com/SUBSTITUIR_CONVITE";
